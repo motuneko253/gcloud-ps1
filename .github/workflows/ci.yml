@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v5
 
@@ -34,7 +34,7 @@ jobs:
 
   # 履歴全体に秘密情報 (トークンや鍵) が混ざっていないかを調べる
   gitleaks:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v5
         with:
@@ -47,7 +47,7 @@ jobs:
 
   # 古い bash (macOS 標準の 3.2 など) でも動くことを、公式イメージで確かめる
   old-bash:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
